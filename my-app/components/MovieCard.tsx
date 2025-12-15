@@ -3,9 +3,16 @@ import React from 'react'
 import { Link } from 'expo-router'
 import { icons } from '@/constants/icons'
 
-const MovieCard = ({ id, poster_path, title, vote_average, release_date }: Movie) => {
+interface MovieCardProps extends Movie {
+    width?: number;
+}
+
+const MovieCard = ({ id, poster_path, title, vote_average, release_date, width }: MovieCardProps) => {
+    const cardWidth = width || 112; // default w-28 = 112px
+    const imageHeight = cardWidth * (160 / 112); // حفظ نسبت تصویر
+
     return (
-        <View>
+        <View style={{ width: cardWidth }}>
             <Link href={`/movies/${id}` as any} asChild>
                 <TouchableOpacity>
                     <Image
@@ -14,10 +21,11 @@ const MovieCard = ({ id, poster_path, title, vote_average, release_date }: Movie
                                 ? `https://image.tmdb.org/t/p/w500${poster_path}`
                                 : "https://placehold.co/600x400/1a1a1a/FFFFFF.png",
                         }}
-                        className='w-28 h-40 rounded-lg'
+                        style={{ width: cardWidth, height: imageHeight }}
+                        className='rounded-lg'
                         resizeMode='cover'
                     />
-                    <Text className="text-xs font-bold text-white mt-2 w-28" numberOfLines={1}>
+                    <Text className="text-xs font-bold text-white mt-2" style={{ width: cardWidth }} numberOfLines={1}>
                         {title}
                     </Text>
                     

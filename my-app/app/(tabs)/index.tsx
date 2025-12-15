@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, FlatList, Image, ScrollView, View, Text } from "react-native";
+import { ActivityIndicator, FlatList, Image, ScrollView, View, Text, useWindowDimensions } from "react-native";
 import { images } from "@/constants/images";
 import { icons } from "@/constants/icons";
 import SearchBar from "@/components/SearchBar";
@@ -7,8 +7,17 @@ import { fetchMovies } from "@/services/api";
 import { useFetch } from "@/services/useFetch";
 import MovieCard from "@/components/MovieCard";
 
+const NUM_COLUMNS = 3;
+const HORIZONTAL_PADDING = 20; // px-5 = 20px هر طرف
+const GAP = 20;
+
 export default function Index() {
   const router = useRouter();
+  const { width: screenWidth } = useWindowDimensions();
+
+  // محاسبه عرض هر کارت بر اساس عرض صفحه
+  const availableWidth = screenWidth - (HORIZONTAL_PADDING * 2);
+  const cardWidth = (availableWidth - (GAP * (NUM_COLUMNS - 1))) / NUM_COLUMNS;
 
   const {
     data: movies,
@@ -18,7 +27,12 @@ export default function Index() {
 
   return (
     <View className="flex-1 bg-primary">
-      <Image source={images.bg} className="absolute top-0 w-full z-0" resizeMode="cover" />
+      <Image
+        source={images.bg}
+        style={{ width: screenWidth, height: screenWidth * 1.2 }}
+        className="absolute top-0 z-0"
+        resizeMode="cover"
+      />
       <ScrollView
         className="flex-1 px-5"
         showsVerticalScrollIndicator={false}
@@ -46,13 +60,11 @@ export default function Index() {
 
             <FlatList
               data={movies}
-              renderItem={({ item }) => <MovieCard {...item} />}
+              renderItem={({ item }) => <MovieCard {...item} width={cardWidth} />}
               keyExtractor={(item) => item.id.toString()}
               numColumns={3}
               columnWrapperStyle={{
-                justifyContent: "flex-start",
-                gap: 20,
-                paddingRight: 5,
+                justifyContent: "space-between",
                 marginBottom: 10,
               }}
               className="mt-2 pb-32"
