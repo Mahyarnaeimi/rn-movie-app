@@ -1,10 +1,13 @@
-import { Link } from "expo-router";
-import { Image, ScrollView, Text, View } from "react-native";
+import { useRouter  } from "expo-router";
+import { Image, ScrollView, View } from "react-native";
 import { images } from "@/constants/images"
 import { icons } from "@/constants/icons";
 import  SearchBar  from "@/components/SearchBar";
 
+
 export default function Index() {
+const router = useRouter();
+
   return (
     <View className="flex-1 bg-primary items-center justify-center">
       <Image source={images.bg} className="absolute top-0 w-full z-0" />
@@ -13,7 +16,10 @@ export default function Index() {
 
 
 <View className="flex-1 mt-5">
-  <SearchBar/>
+  <SearchBar
+  onPress={() => router.push("/search")}
+  placeholder="Search for a movie"
+  />
 </View>
 
       </ScrollView>
