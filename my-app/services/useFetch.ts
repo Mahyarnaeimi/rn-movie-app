@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
-export const useFetch =<T> (fetchFunction: () => Promise<T>, autoFetch = true) => {
-    const [date, setData] = useState<T |null>(null);
+export const useFetch = <T>(fetchFunction: () => Promise<T>, autoFetch = true) => {
+    const [data, setData] = useState<T | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<Error | null>(null);
 
@@ -11,27 +11,27 @@ export const useFetch =<T> (fetchFunction: () => Promise<T>, autoFetch = true) =
             setError(null);
 
             const result = await fetchFunction();
-
             setData(result);
-
-        } catch (err){
-            setError(err instanceof Error ? err : new Error('An error occured'));
+        } catch (err) {
+            setError(
+                err instanceof Error ? err : new Error("An unknown error occurred")
+            );
         } finally {
             setLoading(false);
         }
-    }
+    };
 
     const reset = () => {
         setData(null);
-        setLoading(false);
         setError(null);
-    }
+        setLoading(false);
+    };
 
     useEffect(() => {
-        if(autoFetch) {
+        if (autoFetch) {
             fetchData();
         }
     }, []);
 
-    return {date, loading, error, refetch: fetchData, reset}
-}
+    return { data, loading, error, refetch: fetchData, reset };
+};
