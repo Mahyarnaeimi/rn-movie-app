@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 
-export const useFetch = <T>(fetchFunction: () => Promise<T>, autoFetch = true) => {
+export const useFetch = <T>(
+    fetchFunction: () => Promise<T>,
+    autoFetch = true,
+    dependencies: unknown[] = []
+) => {
     const [data, setData] = useState<T | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<Error | null>(null);
@@ -31,7 +35,7 @@ export const useFetch = <T>(fetchFunction: () => Promise<T>, autoFetch = true) =
         if (autoFetch) {
             fetchData();
         }
-    }, []);
+    }, dependencies);
 
     return { data, loading, error, refetch: fetchData, reset };
 };

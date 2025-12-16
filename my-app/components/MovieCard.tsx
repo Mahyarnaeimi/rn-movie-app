@@ -8,8 +8,8 @@ interface MovieCardProps extends Movie {
 }
 
 const MovieCard = ({ id, poster_path, title, vote_average, release_date, width }: MovieCardProps) => {
-    const cardWidth = width || 112; // default w-28 = 112px
-    const imageHeight = cardWidth * (160 / 112); // حفظ نسبت تصویر
+    const cardWidth = width ?? 112; // default w-28 = 112px
+    const cardHeight = cardWidth * 1.43; // aspect ratio ~1.43
 
     return (
         <View style={{ width: cardWidth }}>
@@ -21,7 +21,7 @@ const MovieCard = ({ id, poster_path, title, vote_average, release_date, width }
                                 ? `https://image.tmdb.org/t/p/w500${poster_path}`
                                 : "https://placehold.co/600x400/1a1a1a/FFFFFF.png",
                         }}
-                        style={{ width: cardWidth, height: imageHeight }}
+                        style={{ width: cardWidth, height: cardHeight }}
                         className='rounded-lg'
                         resizeMode='cover'
                     />

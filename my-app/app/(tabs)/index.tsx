@@ -1,4 +1,5 @@
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import { ActivityIndicator, FlatList, Image, ScrollView, View, Text, useWindowDimensions } from "react-native";
 import { images } from "@/constants/images";
 import { icons } from "@/constants/icons";
@@ -8,14 +9,14 @@ import { useFetch } from "@/services/useFetch";
 import MovieCard from "@/components/MovieCard";
 
 const NUM_COLUMNS = 3;
-const HORIZONTAL_PADDING = 20; // px-5 = 20px هر طرف
+const HORIZONTAL_PADDING = 20; 
 const GAP = 20;
 
 export default function Index() {
   const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState('');
   const { width: screenWidth } = useWindowDimensions();
 
-  // محاسبه عرض هر کارت بر اساس عرض صفحه
   const availableWidth = screenWidth - (HORIZONTAL_PADDING * 2);
   const cardWidth = (availableWidth - (GAP * (NUM_COLUMNS - 1))) / NUM_COLUMNS;
 
@@ -51,8 +52,10 @@ export default function Index() {
         ) : (
           <View className="flex-1 mt-5 w-full">
             <SearchBar
-              onPress={() => router.push("/search")}
               placeholder="Search for a movie"
+              value={searchQuery}
+              onChangeText={(text: string) => setSearchQuery(text)}
+              onPress={() => router.push(`/search?query=${encodeURIComponent(searchQuery)}`)}
             />
             <>
               <Text className="text-lg text-white font-bold mt-5 mb-3 self-start">Latest Movies</Text>
